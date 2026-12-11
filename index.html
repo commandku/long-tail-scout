@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long Tail Scout</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #0b1020; color: #e8ecf8; margin: 0; padding: 32px 16px; }
+  main { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 34px; margin: 0 0 6px; }
+  .sub { color: #9aa7c7; margin-bottom: 28px; line-height: 1.5; }
+  .card { background: #141b33; border: 1px solid #26315c; border-radius: 16px; padding: 18px 20px; margin-bottom: 16px; }
+  .head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .symbol { font-size: 22px; font-weight: 700; }
+  .badge { padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+  .candidate { background: #123d2a; color: #4ade80; }
+  .watch { background: #3d3412; color: #facc15; }
+  .skip { background: #3d1620; color: #fb7185; }
+  ul { list-style: none; padding: 0; margin: 14px 0 0; }
+  li { padding: 6px 0; border-top: 1px solid #202a4d; color: #c6cfe8; font-size: 15px; }
+  .yes { color: #4ade80; font-weight: 700; }
+  .no { color: #fb7185; font-weight: 700; }
+  footer { color: #9aa7c7; font-size: 14px; margin-top: 28px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Long Tail Scout</h1>
+  <p class="sub">An AI agent that watches long tail Solana tokens with CoinGecko API onchain data.
+  Five voices vote on every token. A token becomes a candidate only when at least four voices agree,
+  and the agent explains every decision in plain words.</p>
+  <div id="results">Loading the latest scout report.</div>
+  <footer>Read only agent. No wallet, no signing, no real trades. The agent scouts and explains, the human decides.</footer>
+</main>
+<script>
+fetch("last_report.json").then(r => r.json()).then(report => {
+  const box = document.getElementById("results");
+  box.innerHTML = "";
+  for (const item of report.results) {
+    const card = document.createElement("section");
+    card.className = "card";
+    const badgeClass = item.decision.toLowerCase();
+    let votes = "";
+    for (const v of item.votes) {
+      votes += "<li><span class=\"" + (v.agree ? "yes" : "no") + "\">" + (v.agree ? "yes" : "no") +
+        "</span> " + v.voice + ": " + v.reason + "</li>";
+    }
+    card.innerHTML = "<div class=\"head\"><span class=\"symbol\">" + item.symbol +
+      "</span><span class=\"badge " + badgeClass + "\">" + item.decision + " " + item.votes_yes +
+      "/5</span></div><ul>" + votes + "</ul>";
+    box.appendChild(card);
+  }
+}).catch(() => {
+  document.getElementById("results").textContent =
+    "Run the agent first so last_report.json exists, then reload this page.";
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+__pycache__/
+last_report.json
+.env
+live_pools.json
+live_report.txt
