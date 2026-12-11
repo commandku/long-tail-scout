@@ -55,3 +55,28 @@ The page shows one card per token with the decision and every voice reason.
 
 `SUBMISSION.md` holds the submission text and `VIDEO_SCRIPT.md` holds the
 three minute demo script.
+
+## How Coingecko API is used
+
+The agent reads the CoinGecko API onchain trending pools endpoint for the
+Solana network on the pro base URL, authenticated with the
+`x-cg-pro-api-key` header. Pool liquidity, 24 hour volume, buy and sell
+transaction counts, price, price change, fully diluted valuation, and pool
+age drive the five voices. Copy `.env.example` to `.env` and put a real key
+there for live runs. Never commit a real key.
+
+Data by CoinGecko.
+
+## How Solana is used
+
+Every candidate carries its Solana mint address and a Solscan link, and the
+agent verifies candidate mints on Solana mainnet through a public RPC read.
+The agent is read only: no wallet, no signing, no real trades.
+
+## Screenshots
+
+![Five voices voting](docs/screenshot-voting.png)
+
+![Live run results](docs/screenshot-live-run.png)
+
+![Solana proof](docs/screenshot-solana.png)
