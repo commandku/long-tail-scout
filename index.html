@@ -47,7 +47,8 @@ fetch("last_report.json").then(r => r.json()).then(report => {
     }
     card.innerHTML = "<div class=\"head\"><span class=\"symbol\">" + item.symbol +
       "</span><span class=\"badge " + badgeClass + "\">" + item.decision + " " + item.votes_yes +
-      "/5</span></div><ul>" + votes + "</ul>";
+      "/5</span></div><p class=\"sub\" style=\"margin:10px 0 0\">" + (item.summary || "") +
+      "</p><ul>" + votes + "</ul>";
     box.appendChild(card);
   }
 }).catch(() => {

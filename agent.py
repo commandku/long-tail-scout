@@ -107,6 +107,21 @@ class Verdict:
             return "WATCH"
         return "SKIP"
 
+    @property
+    def summary(self) -> str:
+        yes = [v.voice.lower() for v in self.votes if v.agree]
+        no = [v.voice.lower() for v in self.votes if not v.agree]
+        if self.decision == "CANDIDATE":
+            base = f"{self.token.symbol} passed {self.yes} of 5 voices"
+            if no:
+                return base + f", only {', '.join(no)} said no."
+            return base + ", every voice agreed."
+        if self.decision == "WATCH":
+            return (f"{self.token.symbol} is close, {self.yes} of 5 voices agreed. "
+                    f"Waiting on {', '.join(no)}.")
+        return (f"{self.token.symbol} was skipped, only {self.yes} of 5 voices agreed. "
+                f"The no votes came from {', '.join(no)}.")
+
 
 def judge(token: Token) -> Verdict:
     votes = [
@@ -231,6 +246,7 @@ def render(verdicts: list[Verdict], source: str) -> str:
             f"[{v.decision}] {t.symbol}  votes {v.yes}/5  "
             f"price ${t.price_usd:.6f}  liquidity ${t.liquidity_usd:,.0f}"
         )
+        lines.append(f"    {v.summary}")
         for vote in v.votes:
             mark = "yes" if vote.agree else "no "
             lines.append(f"    {mark}  {vote.voice}: {vote.reason}")
@@ -282,6 +298,7 @@ def main() -> int:
                 "symbol": v.token.symbol,
                 "mint": v.token.mint,
                 "decision": v.decision,
+                "summary": v.summary,
                 "votes_yes": v.yes,
                 "votes": [vars(x) for x in v.votes],
                 "solscan": f"https://solscan.io/token/{v.token.mint}" if v.token.mint else "",
