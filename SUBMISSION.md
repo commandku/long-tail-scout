@@ -48,3 +48,5 @@ Superteam Earn profile: https://superteam.fun/earn/t/receive
 3. Open the dashboard page and walk through one candidate and one skip,
    voice by voice.
 4. Show the Solscan link and the mainnet mint verification.
+
+Demo video: https://x.com/0xGracetyn/status/2131459824017985726

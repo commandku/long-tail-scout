@@ -80,3 +80,7 @@ The agent is read only: no wallet, no signing, no real trades.
 ![Live run results](docs/screenshot-live-run.png)
 
 ![Solana proof](docs/screenshot-solana.png)
+
+## Demo video
+
+https://x.com/0xGracetyn/status/2131459824017985726
