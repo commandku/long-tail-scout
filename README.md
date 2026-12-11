@@ -41,3 +41,17 @@ mainnet. Each run also writes `last_report.json`.
 The long tail lives on Solana: thousands of small tokens, fast pools, cheap
 verification. The agent speaks Solana natively through mint addresses,
 Solscan links, and mainnet RPC reads.
+
+## Dashboard
+
+Run the agent once so `last_report.json` exists, then serve this folder and
+open `index.html`:
+
+    python3 -m http.server 8000
+
+The page shows one card per token with the decision and every voice reason.
+
+## Submission material
+
+`SUBMISSION.md` holds the submission text and `VIDEO_SCRIPT.md` holds the
+three minute demo script.
